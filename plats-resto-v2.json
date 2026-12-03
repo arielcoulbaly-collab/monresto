@@ -1,0 +1,98 @@
+{
+ "activite": "resto",
+ "nouveaux_ingredients": [
+  "Pondeuse",
+  "Attiéké",
+  "Riz",
+  "Patte de bœuf (sachet)",
+  "Cabri"
+ ],
+ "accompagnements": [
+  {
+   "nom": "ATTIÉKÉ",
+   "ingredient": "Attiéké",
+   "prix": 500
+  },
+  {
+   "nom": "RIZ",
+   "ingredient": "Riz",
+   "prix": 500
+  }
+ ],
+ "plats": [
+  {
+   "nom": "PLAT DE PONDEUSE 8000",
+   "prix": 8000,
+   "prep": 35,
+   "recette": [
+    [
+     "Pondeuse",
+     3
+    ]
+   ],
+   "accomp": "ATTIÉKÉ"
+  },
+  {
+   "nom": "PLAT DE PONDEUSE 2500",
+   "prix": 2500,
+   "prep": 25,
+   "recette": [
+    [
+     "Pondeuse",
+     1
+    ]
+   ],
+   "accomp": "ATTIÉKÉ"
+  },
+  {
+   "nom": "SOUPE DE PATTE DE BŒUF ATTIÉKÉ 1500",
+   "prix": 1500,
+   "prep": 20,
+   "recette": [
+    [
+     "Patte de bœuf (sachet)",
+     1
+    ]
+   ],
+   "accomp": "ATTIÉKÉ"
+  },
+  {
+   "nom": "SOUPE DE PATTE DE BŒUF RIZ 2000",
+   "prix": 2000,
+   "prep": 20,
+   "recette": [
+    [
+     "Patte de bœuf (sachet)",
+     1
+    ]
+   ],
+   "accomp": "RIZ",
+   "deduct": "none"
+  },
+  {
+   "nom": "SOUPE DE CABRI ATTIÉKÉ 2500",
+   "prix": 2500,
+   "prep": 30,
+   "recette": [
+    [
+     "Cabri",
+     1
+    ]
+   ],
+   "accomp": "ATTIÉKÉ"
+  },
+  {
+   "nom": "SOUPE DE CABRI RIZ 3000",
+   "prix": 3000,
+   "prep": 30,
+   "recette": [
+    [
+     "Cabri",
+     1
+    ]
+   ],
+   "accomp": "RIZ",
+   "deduct": "none"
+  }
+ ]
+}

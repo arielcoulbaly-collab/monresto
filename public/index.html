@@ -1,0 +1,6 @@
+<!DOCTYPE html><html lang="fr" data-theme="{{THEME}}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>{{NAME}}</title>
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="{{ICON}}"><link rel="icon" href="{{ICON}}"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="{{NAME}}"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="{{TCOLOR}}">
+<script>window.BRAND={{BRAND_JSON}};try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="/style.css"></head>
+<body><div id="splash"><div class="sp-in"><div class="sp-logo">{{SPLASH_LOGO}}</div><div class="sp-t">{{NAME_HTML}}</div><div class="sp-bar"><i></i></div></div></div><div id="app"></div><div id="toast"></div><script src="/app.js"></script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js')</script></body></html>

@@ -1,0 +1,16 @@
+[Unit]
+Description=MonResto+
+After=network.target
+
+[Service]
+Type=simple
+User=monresto
+WorkingDirectory=/opt/monresto
+EnvironmentFile=/opt/monresto/.env
+Environment=NODE_ENV=production DATA_DIR=/var/lib/monresto HOST=127.0.0.1 PORT=3000 TZ=Africa/Abidjan
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

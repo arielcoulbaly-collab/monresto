@@ -1,0 +1,1 @@
+{"name":"monresto-plus","version":"2.0.0","description":"MonResto+ : gestion de bar, restaurant, maquis et glacier","main":"server.js","scripts":{"start":"node server.js","test":"node tests/run.js"},"engines":{"node":">=22.13"},"dependencies":{"bcryptjs":"^2.4.3","compression":"^1.7.4","express":"^4.19.2","xlsx":"0.18.5"}}

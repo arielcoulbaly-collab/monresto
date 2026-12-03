@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pointage</title><meta name="theme-color" content="#0c1733"><link rel="icon" href="/icon.svg">
+<style>
+:root{--bg:#08101f;--card:#101b36;--soft:#152245;--bd:#1f2d52;--tx:#eef2fb;--mu:#8e9ab8;--gold:#d4a64a;--gold2:#f3d58c;--ok:#2fbf80;--ko:#f0616b}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}
+body{background:radial-gradient(1000px 500px at 80% -10%,#1a2c5a66,transparent 60%),var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:18px 16px 30px}
+header{width:100%;max-width:760px;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}.brand img{width:40px;height:40px;border-radius:10px;object-fit:cover;background:#fff}
+.clock{font-variant-numeric:tabular-nums;font-size:30px;font-weight:800;color:var(--gold2);text-align:right;line-height:1}.clock small{display:block;font-size:12px;color:var(--mu);font-weight:500;margin-top:4px}
+main{width:100%;max-width:760px}
+h1{font-size:22px;margin:4px 0 6px}.mu{color:var(--mu)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:18px;box-shadow:0 12px 32px #0007}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
+.who{background:linear-gradient(180deg,#152448,#0f1a36);border:1px solid var(--bd);border-radius:16px;padding:16px 10px;color:var(--tx);font-size:17px;font-weight:700;cursor:pointer;text-align:center;min-height:92px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.who:hover,.who:focus{border-color:var(--gold);outline:none}.who small{font-weight:500;font-size:12.5px;color:var(--mu)}.who .st{font-size:12px;font-weight:600}
+.in{color:var(--ok)}.out{color:var(--mu)}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:320px;margin:14px auto 0}
+.pad button{font-size:26px;font-weight:700;padding:16px 0;border-radius:16px;border:1px solid var(--bd);background:var(--soft);color:var(--tx);cursor:pointer}
+.pad button:active{transform:scale(.97)}
+.dots{display:flex;justify-content:center;gap:12px;margin:14px 0 4px}.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--gold);display:block}.dots i.on{background:var(--gold)}
+.big{display:block;width:100%;font-size:20px;font-weight:800;padding:20px;border-radius:18px;border:0;cursor:pointer;background:linear-gradient(135deg,#c79a3e,#ecc978);color:#0a1328;margin-top:14px}
+.ghost{background:transparent;border:1px solid var(--bd);color:var(--tx);font-weight:600;font-size:15px;padding:12px;border-radius:14px;cursor:pointer;width:100%;margin-top:10px}
+.res{text-align:center;padding:30px 18px}.res .ic{font-size:64px}.res h2{font-size:28px;margin:8px 0}.res .t{font-size:44px;font-weight:900;color:var(--gold2);font-variant-numeric:tabular-nums}
+.err{background:#3a1720;border:1px solid var(--ko);color:#ffd6da;border-radius:12px;padding:10px 12px;margin-top:12px;text-align:center}
+.note{font-size:13.5px;color:var(--mu);margin-top:14px;line-height:1.5}
+</style></head>
+<body>
+<header><div class="brand" id="brand"></div><div class="clock" id="clk"></div></header>
+<main id="app"><div class="card mu">Chargement…</div></main>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const api=async(u,b)=>{const r=await fetch('/api/clock/'+u,{method:b?'POST':'GET',headers:{'Content-Type':'application/json'},body:b?JSON.stringify(b):undefined});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Erreur');return j};
+const b2a=t=>{t=t.replace(/-/g,'+').replace(/_/g,'/');const s=atob(t+'==='.slice((t.length+3)%4));const a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a.buffer};
+const a2b=b=>{const u=new Uint8Array(b);let s='';for(const x of u)s+=String.fromCharCode(x);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const bioOK=()=>window.isSecureContext&&!!window.PublicKeyCredential&&!!navigator.credentials;
+let ST=null,SEL=null,PIN='',BACK=null;
+const tick=()=>{const d=new Date();$('#clk').innerHTML=d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',second:'2-digit'})+'<small>'+d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})+'</small>'};setInterval(tick,1000);tick();
+const show=h=>{$('#app').innerHTML=h};
+const errBox=m=>`<div class="err">⚠️ ${esc(m)}</div>`;
+function result(r){const arr=r.kind==='in';clearTimeout(BACK);
+ show(`<div class="card res"><div class="ic">${arr?'👋':'🌙'}</div><h2>${arr?'Bonjour':'Au revoir'} ${esc(r.name.split(' ')[0])} !</h2><div class="mu">${arr?'Arrivée':'Départ'} enregistré${arr?'e':''} à</div><div class="t">${r.at.slice(11,16)}</div><p class="mu">${arr?'Bon service 😊':'Merci et à bientôt !'}</p></div>`);
+ try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}BACK=setTimeout(home,ST&&ST.kiosk?4000:8000)}
+// ---------- borne : choisir son nom puis taper son code ----------
+function kioskHome(m){SEL=null;PIN='';show(`<div class="card"><h1>⏱️ Pointage</h1><div class="mu">Touchez votre nom, puis tapez votre code personnel.</div>${m?errBox(m):''}
+ <div class="grid">${ST.staff.map(s=>`<button class="who" onclick="pick(${s.id})">${esc(s.name)}${s.job?`<small>${esc(s.job)}</small>`:''}<span class="st ${s.last?s.last.kind:''}">${s.last?(s.last.kind==='in'?'● Présent depuis '+s.last.at.slice(11,16):'Parti à '+s.last.at.slice(11,16)):''}</span></button>`).join('')||'<p class="mu">Aucune personne : le gérant les ajoute dans RESTO+ › Pointage.</p>'}</div></div>`)}
+function pick(id){SEL=ST.staff.find(s=>s.id===id);PIN='';padView()}
+function padView(m){const n=Math.max(4,PIN.length);show(`<div class="card"><h1>${esc(SEL.name)}</h1><div class="mu">Tapez votre code personnel</div><div class="dots">${Array.from({length:n},(_,i)=>`<i class="${i<PIN.length?'on':''}"></i>`).join('')}</div>${m?errBox(m):''}
+ <div class="pad">${[1,2,3,4,5,6,7,8,9].map(d=>`<button onclick="key('${d}')">${d}</button>`).join('')}<button onclick="key('del')">⌫</button><button onclick="key('0')">0</button><button onclick="key('ok')" style="background:linear-gradient(135deg,#c79a3e,#ecc978);color:#0a1328">OK</button></div>
+ <button class="ghost" onclick="home()">← Ce n'est pas moi</button></div>`)}
+async function key(k){if(k==='del'){PIN=PIN.slice(0,-1);return padView()}if(k!=='ok'){if(PIN.length<6)PIN+=k;padView();if(PIN.length<4)return;if(PIN.length<6)return}
+ if(PIN.length<4)return padView('Le code fait au moins 4 chiffres');
+ try{const r=await api('pin',{staff_id:SEL.id,pin:PIN});PIN='';await load(true);result(r)}catch(e){PIN='';padView(e.message)}}
+// ---------- téléphone personnel : empreinte ou visage ----------
+function phoneHome(m){show(`<div class="card"><h1>⏱️ Pointage</h1><div class="mu">Pointez votre arrivée ou votre départ avec l'empreinte ou le visage de votre téléphone.</div>${m?errBox(m):''}
+ ${bioOK()?`<button class="big" onclick="bioClock()">👆 Pointer avec mon empreinte</button><p class="note">Première fois ? Ouvrez d'abord le lien d'inscription envoyé par le gérant.</p>`
+ :`<p class="note">🔒 L'empreinte et le visage ne fonctionnent que si l'application est ouverte à une adresse sécurisée (https://…). Ici, utilisez la borne de pointage avec votre code, ou demandez au gérant.</p>`}</div>`)}
+async function bioClock(){try{const o=await api('webauthn/auth-options',{});const pk=o.publicKey;pk.challenge=b2a(pk.challenge);
+  const c=await navigator.credentials.get({publicKey:pk});
+  const r=await api('webauthn/clock',{credential:{id:c.id,response:{clientDataJSON:a2b(c.response.clientDataJSON),authenticatorData:a2b(c.response.authenticatorData),signature:a2b(c.response.signature),userHandle:c.response.userHandle?a2b(c.response.userHandle):null}}});result(r)}
+ catch(e){phoneHome(e.name==='NotAllowedError'?'Pointage annulé ou empreinte non reconnue':e.message)}}
+// ---------- inscription du téléphone (lien du gérant) ----------
+async function enroll(token,m){let o;try{o=await api('webauthn/reg-options',{invite:token})}catch(e){return show(`<div class="card"><h1>Inscription</h1>${errBox(e.message)}</div>`)}
+ if(!bioOK())return show(`<div class="card"><h1>Bonjour ${esc(o.name)}</h1><p class="note">🔒 Ce téléphone ne peut pas enregistrer d'empreinte à cette adresse : l'application doit être ouverte en https://. Prévenez le gérant.</p></div>`);
+ show(`<div class="card"><h1>Bonjour ${esc(o.name)} 👋</h1><div class="mu">Enregistrez l'empreinte ou le visage de <b>votre</b> téléphone. Ensuite, vous pointerez d'un simple toucher.</div>${m?errBox(m):''}<button class="big" id="enb">👆 Enregistrer mon empreinte</button></div>`);
+ $('#enb').onclick=async()=>{try{const pk=o.publicKey;pk.challenge=b2a(pk.challenge);pk.user.id=b2a(pk.user.id);pk.excludeCredentials=(pk.excludeCredentials||[]).map(c=>({...c,id:b2a(c.id)}));
+  const c=await navigator.credentials.create({publicKey:pk});
+  const r=await api('webauthn/register',{invite:token,label:navigator.userAgent.slice(0,60),credential:{id:c.id,type:c.type,response:{clientDataJSON:a2b(c.response.clientDataJSON),attestationObject:a2b(c.response.attestationObject)}}});
+  history.replaceState(null,'','/pointage');show(`<div class="card res"><div class="ic">✅</div><h2>C'est fait, ${esc(r.name.split(' ')[0])} !</h2><p class="mu">Votre téléphone est enregistré. Pour pointer, ouvrez cette page et touchez « Pointer avec mon empreinte ». Ajoutez-la à l'écran d'accueil pour l'avoir sous la main.</p><button class="big" onclick="home()">Pointer maintenant</button></div>`)}
+ catch(e){o=await api('webauthn/reg-options',{invite:token}).catch(()=>o);enroll(token,e.name==='NotAllowedError'?'Enregistrement annulé':e.message)}}}
+async function load(silent){try{ST=await api('status');const b=$('#brand');b.innerHTML=`${ST.hasLogo?`<img src="/branding/logo?v=${ST.v}" alt="">`:'⏱️'}<span>${esc(ST.brand)}</span>`;document.title='Pointage · '+ST.brand}catch(e){if(!silent)show(`<div class="card">${errBox('Serveur injoignable : réessayez dans un instant')}</div>`)}}
+function home(){clearTimeout(BACK);BACK=null;if(!ST)return;ST.kiosk?kioskHome():phoneHome()}
+(async()=>{await load();const inv=new URLSearchParams(location.search).get('inscription');if(inv)enroll(inv);else home();setInterval(()=>{if(ST&&ST.kiosk&&!SEL)load(true).then(()=>{if(!SEL&&!BACK)kioskHome()})},60000)})();
+</script></body></html>

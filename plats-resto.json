@@ -1,0 +1,233 @@
+{
+ "activite": "resto",
+ "nouveaux_ingredients": [
+  "Patte de bœuf (sachet)",
+  "Crabe",
+  "Poisson fumé",
+  "Poisson",
+  "Kpolo",
+  "Placali"
+ ],
+ "accompagnements": [
+  {
+   "nom": "PLACALI",
+   "ingredient": "Placali",
+   "prix": 500
+  },
+  {
+   "nom": "ATTIÉKÉ",
+   "ingredient": "Attiéké",
+   "prix": 500
+  },
+  {
+   "nom": "RIZ",
+   "ingredient": "Riz",
+   "prix": 500
+  }
+ ],
+ "plats": [
+  {
+   "nom": "SAUCE GRAINE PLACALI 2000",
+   "prix": 2000,
+   "recette": [
+    [
+     "Patte de bœuf (sachet)",
+     1
+    ],
+    [
+     "Crabe",
+     1
+    ]
+   ],
+   "accomp": "PLACALI"
+  },
+  {
+   "nom": "SAUCE GRAINE PLACALI 2500",
+   "prix": 2500,
+   "recette": [
+    [
+     "Patte de bœuf (sachet)",
+     1
+    ],
+    [
+     "Crabe",
+     1
+    ],
+    [
+     "Poisson fumé",
+     1
+    ]
+   ],
+   "accomp": "PLACALI"
+  },
+  {
+   "nom": "SAUCE ARACHIDE",
+   "prix": 2500,
+   "recette": [
+    [
+     "Pondeuse",
+     1
+    ]
+   ],
+   "accomp": "RIZ",
+   "deduct": "none"
+  },
+  {
+   "nom": "SAUCE GNANGNAN",
+   "prix": 2500,
+   "recette": [
+    [
+     "Pondeuse",
+     1
+    ],
+    [
+     "Viande de brousse",
+     1
+    ]
+   ],
+   "accomp": "RIZ",
+   "deduct": "none"
+  },
+  {
+   "nom": "SAUCE GOUGOUASOU",
+   "prix": 2500,
+   "recette": [
+    [
+     "Viande de brousse",
+     1
+    ]
+   ],
+   "accomp": "RIZ",
+   "deduct": "none"
+  },
+  {
+   "nom": "SAUCE DOUMGBLE",
+   "prix": 2500,
+   "recette": [
+    [
+     "Viande de brousse",
+     1
+    ]
+   ],
+   "accomp": "RIZ",
+   "deduct": "none"
+  },
+  {
+   "nom": "SAUCE PISTACHE",
+   "prix": 2500,
+   "recette": [
+    [
+     "Pondeuse",
+     1
+    ]
+   ],
+   "accomp": "RIZ",
+   "deduct": "none"
+  },
+  {
+   "nom": "SAUCE CALIRE",
+   "prix": 2500,
+   "recette": [
+    [
+     "Patte de bœuf (sachet)",
+     1
+    ],
+    [
+     "Pondeuse",
+     1
+    ],
+    [
+     "Poisson",
+     1
+    ],
+    [
+     "Crabe",
+     1
+    ],
+    [
+     "Kpolo",
+     1
+    ]
+   ],
+   "accomp": "RIZ",
+   "deduct": "none"
+  },
+  {
+   "nom": "POULET GRILLÉ ½ 2000",
+   "prix": 2000,
+   "recette": [
+    [
+     "Poulet de chair",
+     0.5
+    ]
+   ],
+   "accomp": "ATTIÉKÉ"
+  },
+  {
+   "nom": "POULET GRILLÉ ½ 3000",
+   "prix": 3000,
+   "recette": [
+    [
+     "Poulet de chair",
+     0.5
+    ]
+   ],
+   "accomp": "ATTIÉKÉ"
+  },
+  {
+   "nom": "POULET GRILLÉ ENTIER 5000",
+   "prix": 5000,
+   "recette": [
+    [
+     "Poulet de chair",
+     1
+    ]
+   ],
+   "accomp": "ATTIÉKÉ"
+  },
+  {
+   "nom": "POULET GRILLÉ ENTIER 6000",
+   "prix": 6000,
+   "recette": [
+    [
+     "Poulet de chair",
+     1
+    ]
+   ],
+   "accomp": "ATTIÉKÉ"
+  },
+  {
+   "nom": "POULET SAUTÉ ½ 2000",
+   "prix": 2000,
+   "recette": [
+    [
+     "Poulet de chair",
+     0.5
+    ]
+   ],
+   "accomp": "ATTIÉKÉ"
+  },
+  {
+   "nom": "POULET SAUTÉ ½ 3000",
+   "prix": 3000,
+   "recette": [
+    [
+     "Poulet de chair",
+     0.5
+    ]
+   ],
+   "accomp": "ATTIÉKÉ"
+  },
+  {
+   "nom": "POULET SAUTÉ ENTIER 6000",
+   "prix": 6000,
+   "recette": [
+    [
+     "Poulet de chair",
+     1
+    ]
+   ],
+   "accomp": "ATTIÉKÉ"
+  }
+ ]
+}
